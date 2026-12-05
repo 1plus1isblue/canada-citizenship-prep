@@ -627,6 +627,24 @@ fetch("questions.json").then(r => r.json()).then(d => { DATA = d; render(); conn
   .catch(() => { document.getElementById("app").innerHTML = '<p class="loading">The question bank could not load. Reload the page to try again.</p>'; });
 </script>
 
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+<p class="muted" style="text-align:center;font-size:.75rem;padding:0 16px 28px">App version 2026-12-05 12:05</p>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    check();
+  });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    if (typeof view === "undefined" || view.name !== "quiz") location.reload();
+    else {
+      const original = render;
+      render = function () { if (view.name !== "quiz") return location.reload(); original(); };
+    }
+  });
+}
+</script>
 </body>
 </html>

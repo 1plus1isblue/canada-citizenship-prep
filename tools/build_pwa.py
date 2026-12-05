@@ -4,7 +4,7 @@ The app keeps progress on the device only (no claude.ai account sync), works off
 through a service worker, and installs via Share > Add to Home Screen.
 Run: python3 tools/build_pwa.py
 """
-import hashlib, json, re, shutil, struct, urllib.request, zlib
+import datetime, hashlib, json, re, shutil, struct, urllib.request, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,11 +67,32 @@ def main():
 </head>
 <body>
 """
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    # Check for a new version on every launch and whenever the app comes back to the foreground.
+    # When one takes over, reload at once, or after the current round if a quiz is in progress.
     tail = """
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+<p class="muted" style="text-align:center;font-size:.75rem;padding:0 16px 28px">App version __STAMP__</p>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    check();
+  });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    if (typeof view === "undefined" || view.name !== "quiz") location.reload();
+    else {
+      const original = render;
+      render = function () { if (view.name !== "quiz") return location.reload(); original(); };
+    }
+  });
+}
+</script>
 </body>
 </html>
-"""
+""".replace("__STAMP__", stamp)
     (OUT / "index.html").write_text(head + page + tail)
     (OUT / "questions.json").write_bytes((ROOT / "questions.json").read_bytes())
     shutil.copyfile(ROOT / "guide/discover.pdf", OUT / "discover.pdf")
@@ -107,11 +128,20 @@ self.addEventListener("activate", e => {{
   caches.open(CACHE).then(c => c.match("discover.pdf").then(hit => hit || c.add("discover.pdf"))).catch(() => {{}});
 }});
 self.addEventListener("fetch", e => {{
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // The page itself: try the network first (3 s) so updates show up, else use the saved copy.
+  if (e.request.mode === "navigate" || url.pathname.endsWith("/index.html")) {{
+    e.respondWith(Promise.race([
+      fetch(e.request).then(res => {{ if (res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); }} return res; }}),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 3000)),
+    ]).catch(() => caches.match("index.html")));
+    return;
+  }}
   e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then(hit => hit || fetch(e.request).then(res => {{
     if (res.ok && res.status === 200) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }}
     return res;
-  }}).catch(() => e.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
+  }}).catch(() => Response.error())));
 }});
 """)
     (OUT / ".nojekyll").write_text("")

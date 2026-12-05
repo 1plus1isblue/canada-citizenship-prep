@@ -4,12 +4,14 @@ The app keeps progress on the device only (no claude.ai account sync), works off
 through a service worker, and installs via Share > Add to Home Screen.
 Run: python3 tools/build_pwa.py
 """
-import hashlib, json, re, struct, zlib
+import hashlib, json, re, shutil, struct, urllib.request, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 RED, WHITE = (180, 35, 42), (255, 255, 255)
+PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/"
+PDFJS_FILES = ["pdf.min.js", "pdf.worker.min.js"]
 
 
 def png(size, path):
@@ -45,6 +47,8 @@ def main():
         'offline: "You\'re offline. Answers are saved on this device and will sync when you reconnect.",':
             'offline: "You\'re offline. The app still works, and your answers are saved on this phone.",',
     }
+    # PDF.js is served from the app itself so the guide viewer works offline.
+    replacements[f'const PDFJS = "{PDFJS_CDN}";'] = 'const PDFJS = "vendor/";'
     for old, new in replacements.items():
         assert old in page, f"expected text not found: {old}"
         page = page.replace(old, new)
@@ -70,6 +74,13 @@ def main():
 """
     (OUT / "index.html").write_text(head + page + tail)
     (OUT / "questions.json").write_bytes((ROOT / "questions.json").read_bytes())
+    shutil.copyfile(ROOT / "guide/discover.pdf", OUT / "discover.pdf")
+    (OUT / "vendor").mkdir(exist_ok=True)
+    for name in PDFJS_FILES:
+        dest = OUT / "vendor" / name
+        if not dest.exists():
+            with urllib.request.urlopen(PDFJS_CDN + name) as r:
+                dest.write_bytes(r.read())
     for s in (180, 192, 512):
         png(s, OUT / f"icon-{s}.png")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
@@ -79,9 +90,13 @@ def main():
         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }, indent=1))
-    files = ["./", "index.html", "questions.json", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"]
-    digest = hashlib.sha256(b"".join((OUT / f).read_bytes() for f in files[1:])).hexdigest()[:12]
+    files = ["./", "index.html", "questions.json", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
+             "vendor/pdf.min.js", "vendor/pdf.worker.min.js"]
+    digest = hashlib.sha256(b"".join((OUT / f).read_bytes() for f in files[1:] + ["discover.pdf"])).hexdigest()[:12]
     # The cache name changes whenever any file changes, so a new deploy replaces the old copy.
+    # The app files are saved on install. The 11 MB guide is saved in the background afterwards,
+    # so a slow connection can't stop the app itself from installing. Anything else fetched is
+    # saved as it's used.
     (OUT / "sw.js").write_text(f"""const CACHE = "cit-prep-{digest}";
 const FILES = {json.dumps(files)};
 self.addEventListener("install", e => {{
@@ -89,11 +104,14 @@ self.addEventListener("install", e => {{
 }});
 self.addEventListener("activate", e => {{
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  caches.open(CACHE).then(c => c.match("discover.pdf").then(hit => hit || c.add("discover.pdf"))).catch(() => {{}});
 }});
 self.addEventListener("fetch", e => {{
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then(hit => hit || fetch(e.request).catch(() =>
-    e.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
+  e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then(hit => hit || fetch(e.request).then(res => {{
+    if (res.ok && res.status === 200) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }}
+    return res;
+  }}).catch(() => e.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
 }});
 """)
     (OUT / ".nojekyll").write_text("")

@@ -119,6 +119,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ritem .ans b.ok { color: var(--good); }
 .ritem .ans b.no { color: var(--bad); }
 .loading { padding: 40px 0; color: var(--muted); }
+.guide-link { justify-self: start; background: none; border: 0; padding: 6px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; text-align: left; }
+.viewer { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.vbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid var(--line); }
+.vlabel { font-size: .8rem; color: var(--muted); flex: 1; text-align: center; min-width: 0; }
+.vbody { flex: 1; overflow: auto; padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; justify-items: center; align-content: start; gap: 12px; }
+#vcanvas { display: block; max-width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+@media (max-width: 520px) { .vlabel { order: 3; flex-basis: 100%; } }
 .code { width: 100%; box-sizing: border-box; font: 400 .75rem/1.4 var(--mono); padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; word-break: break-all; }
 .sync { font: 500 .8rem/1.4 var(--mono); color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
@@ -141,6 +148,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 </style>
 
 <div class="wrap" id="app"><p class="loading">Loading 549 questions…</p></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Discover Canada study guide">
+  <div class="vbar">
+    <button class="btn" id="vclose">Close</button>
+    <span class="vlabel mono" id="vlabel">Discover Canada</span>
+    <div class="row" style="gap:6px"><button class="btn" id="vprev" aria-label="Previous page">Previous</button><button class="btn" id="vnext" aria-label="Next page">Next</button></div>
+  </div>
+  <div class="vbody" id="vbody"><p class="muted" id="vmsg">Opening the guide…</p><canvas id="vcanvas"></canvas></div>
+</div>
 
 <script>
 const PLAN = { history: 4, government: 2, elections: 2, rights: 2, symbols: 2, regions: 2, who: 2, modern: 1, justice: 1, economy: 1, bc: 1 };
@@ -475,7 +490,7 @@ function quiz() {
       if (rev) c = i === q.answer ? "right" : sel === i ? "wrong" : "";
       return `<button class="opt ${c}" data-opt="${i}" ${rev ? "disabled" : ""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`;
     }).join("")}</div>
-    ${rev ? `<div class="explain ${sel === q.answer ? "" : "miss"}"><b class="${sel === q.answer ? "ok" : "no"}">${sel === q.answer ? "Correct!" : `Incorrect. The correct answer is ${"ABCD"[q.answer]}: ${esc(q.options[q.answer])}`}</b><p>${esc(q.explanation)}</p><span class="cite">Discover Canada, p. ${q.page}</span>${sel !== q.answer && v.mode !== "mock" ? `<span class="cite">You'll see this question again in a few cards.</span>` : ""}</div>` : ""}
+    ${rev ? `<div class="explain ${sel === q.answer ? "" : "miss"}"><b class="${sel === q.answer ? "ok" : "no"}">${sel === q.answer ? "Correct!" : `Incorrect. The correct answer is ${"ABCD"[q.answer]}: ${esc(q.options[q.answer])}`}</b><p>${esc(q.explanation)}</p><button class="cite guide-link" data-guide="${q.page}">Read page ${q.page} of the guide</button>${sel !== q.answer && v.mode !== "mock" ? `<span class="cite">You'll see this question again in a few cards.</span>` : ""}</div>` : ""}
     <div class="nav">
       <button class="btn" data-act="prev" ${v.idx === 0 ? "disabled" : ""}>Previous</button>
       ${last ? `<button class="btn primary" data-act="finish">${v.mode === "mock" ? `Submit test (${answered}/${v.items.length} answered)` : "See results"}</button>`
@@ -504,7 +519,7 @@ function results() {
         <h3>${esc(q.question)}</h3>
         <p class="ans">${ok ? `<b class="ok">Correct:</b> ${esc(q.options[q.answer])}` : `<b class="no">${a == null ? "Not answered" : "You said:"}</b> ${a == null ? "" : esc(q.options[a])}<br><b class="ok">Answer:</b> ${esc(q.options[q.answer])}`}</p>
         ${ok ? "" : `<p class="muted" style="font-size:.92rem">${esc(q.explanation)}</p>`}
-        <span class="cite">Discover Canada, p. ${q.page}</span></div>`; }).join("")}</div>
+        <button class="cite guide-link" data-guide="${q.page}">Read page ${q.page} of the guide</button></div>`; }).join("")}</div>
   </div>`;
 }
 
@@ -514,8 +529,57 @@ function render() {
   if (view.name === "quiz" && view.mode === "mock") { const t = document.getElementById("timer"); if (t) { const l = Math.max(0, view.deadline - Date.now()); t.textContent = `${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, "0")}`; } }
 }
 
+// Guide viewer: draws one page of the PDF with PDF.js. The PDF and PDF.js load only when first opened.
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let guideDoc = null, guideLoading = null, guidePage = 1, renderTask = null;
+const $ = id => document.getElementById(id);
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("script")); document.head.appendChild(s); });
+function getGuide() {
+  if (guideDoc) return Promise.resolve(guideDoc);
+  if (!guideLoading) guideLoading = (async () => {
+    // Loading the worker script first lets PDF.js run on the page itself (no separate worker needed).
+    if (!window.pdfjsLib) { await loadScript(PDFJS + "pdf.worker.min.js"); await loadScript(PDFJS + "pdf.min.js"); }
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+    guideDoc = await window.pdfjsLib.getDocument({ url: "discover.pdf", isEvalSupported: false }).promise;
+    return guideDoc;
+  })().catch(e => { guideLoading = null; throw e; });
+  return guideLoading;
+}
+function openGuide(page) { guidePage = page; $("viewer").hidden = false; document.body.style.overflow = "hidden"; $("vclose").focus(); drawGuide(); }
+function closeGuide() { if (renderTask) renderTask.cancel(); $("viewer").hidden = true; document.body.style.overflow = ""; }
+async function drawGuide() {
+  const msg = $("vmsg"), cv = $("vcanvas");
+  if (!guideDoc) { msg.hidden = false; msg.textContent = "Opening the guide…"; }
+  try {
+    const doc = await getGuide();
+    guidePage = Math.max(1, Math.min(doc.numPages, guidePage));
+    const want = guidePage;
+    $("vlabel").textContent = `Discover Canada · page ${want} of ${doc.numPages}`;
+    $("vprev").disabled = want <= 1; $("vnext").disabled = want >= doc.numPages;
+    const pg = await doc.getPage(want);
+    if (want !== guidePage || $("viewer").hidden) return;
+    const cssW = Math.min($("vbody").clientWidth - 32, 900), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const vp = pg.getViewport({ scale: (cssW / pg.getViewport({ scale: 1 }).width) * dpr });
+    if (renderTask) renderTask.cancel();
+    cv.width = vp.width; cv.height = vp.height; cv.style.width = cssW + "px";
+    renderTask = pg.render({ canvasContext: cv.getContext("2d"), viewport: vp });
+    await renderTask.promise; renderTask = null;
+    msg.hidden = true; $("vbody").scrollTop = 0;
+  } catch (e) {
+    if (e && e.name === "RenderingCancelledException") return;
+    msg.hidden = false;
+    msg.textContent = navigator.onLine === false
+      ? "The guide isn't saved for offline use yet. Open it once while you're online."
+      : "The guide couldn't be opened. Close this and try again.";
+  }
+}
+
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "vclose") return closeGuide();
+  if (b.id === "vprev") { guidePage--; return drawGuide(); }
+  if (b.id === "vnext") { guidePage++; return drawGuide(); }
+  if (b.dataset.guide) return openGuide(+b.dataset.guide);
   if (b.dataset.opt != null) return choose(+b.dataset.opt);
   if (b.dataset.jump != null) { view.idx = +b.dataset.jump; return render(); }
   if (b.dataset.topic) { const t = b.dataset.topic; return start("practice", { topic: t, n: S.n || 15, title: t === "all" ? "Everything" : DATA.topics[t] }); }
@@ -534,6 +598,12 @@ document.addEventListener("change", e => {
   if (e.target.id === "n") { S.n = +e.target.value; save(); }
 });
 document.addEventListener("keydown", e => {
+  if (!$("viewer").hidden) {
+    if (e.key === "Escape") closeGuide();
+    else if (e.key === "ArrowLeft" && guidePage > 1) { guidePage--; drawGuide(); }
+    else if (e.key === "ArrowRight") { guidePage++; drawGuide(); }
+    return;
+  }
   if (view.name !== "quiz" || e.target.tagName === "SELECT") return;
   const k = e.key.toLowerCase(), q = view.items[view.idx];
   const i = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);

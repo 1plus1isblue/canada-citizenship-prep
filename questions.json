@@ -18,7 +18,7 @@
   {
    "id": 1,
    "topic": "rights",
-   "page": 8,
+   "page": 9,
    "question": "What are three responsibilities of citizenship?",
    "options": [
     "Learning both official languages, voting, and joining a union",
@@ -214,7 +214,7 @@
   {
    "id": 15,
    "topic": "rights",
-   "page": 8,
+   "page": 9,
    "question": "What does the rule of law mean?",
    "options": [
     "No person or group is above the law; individuals and governments are regulated by laws, not arbitrary actions",
@@ -340,7 +340,7 @@
   {
    "id": 24,
    "topic": "rights",
-   "page": 8,
+   "page": 9,
    "question": "The right to vote comes with a responsibility to vote in which elections?",
    "options": [
     "Federal, provincial or territorial, and local elections",
@@ -544,7 +544,7 @@
   {
    "id": 39,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What does the word \"Inuit\" mean in Inuktitut?",
    "options": [
     "Village",
@@ -558,7 +558,7 @@
   {
    "id": 40,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Who are the Métis?",
    "options": [
     "The descendants of French colonists in the Maritimes",
@@ -572,7 +572,7 @@
   {
    "id": 41,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What language do the Métis speak?",
    "options": [
     "Michif",
@@ -586,7 +586,7 @@
   {
    "id": 42,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Where do most Métis live?",
    "options": [
     "The Northern territories",
@@ -628,7 +628,7 @@
   {
    "id": 45,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Where do the Inuit live?",
    "options": [
     "In small, scattered communities across the Arctic",
@@ -656,7 +656,7 @@
   {
    "id": 47,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What are Canada's two official languages?",
    "options": [
     "French and Michif",
@@ -670,7 +670,7 @@
   {
    "id": 48,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Which is the only officially bilingual province?",
    "options": [
     "Quebec",
@@ -684,7 +684,7 @@
   {
    "id": 49,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Who are the Acadians?",
    "options": [
     "Descendants of the Loyalists who left the United States",
@@ -698,7 +698,7 @@
   {
    "id": 50,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What was the \"Great Upheaval\"?",
    "options": [
     "The rebellions of 1837-38",
@@ -712,7 +712,7 @@
   {
    "id": 51,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "In what year did the House of Commons recognize that the Québécois form a nation within a united Canada?",
    "options": [
     "1995",
@@ -726,7 +726,7 @@
   {
    "id": 52,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Most Quebecers are descendants of how many French settlers from the 1600s and 1700s?",
    "options": [
     "1 million",
@@ -740,7 +740,7 @@
   {
    "id": 53,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What is an Anglophone?",
    "options": [
     "A person who speaks French as a first language",
@@ -754,7 +754,7 @@
   {
    "id": 54,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "What is a Francophone?",
    "options": [
     "A person who speaks English as a first language",
@@ -768,7 +768,7 @@
   {
    "id": 55,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Who is required by law to provide services throughout Canada in English and French?",
    "options": [
     "Every municipal government",
@@ -796,7 +796,7 @@
   {
    "id": 57,
    "topic": "who",
-   "page": 12,
+   "page": 13,
    "question": "What is the largest religious affiliation in Canada?",
    "options": [
     "Protestant",
@@ -810,7 +810,7 @@
   {
    "id": 58,
    "topic": "who",
-   "page": 12,
+   "page": 13,
    "question": "In Vancouver and Toronto, what are the second most-spoken languages at home after English?",
    "options": [
     "French",
@@ -824,7 +824,7 @@
   {
    "id": 59,
    "topic": "who",
-   "page": 12,
+   "page": 13,
    "question": "Gay and lesbian Canadians have:",
    "options": [
     "Protection only in some provinces",
@@ -866,7 +866,7 @@
   {
    "id": 62,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "The majority of Francophones live in Quebec.",
    "options": [
     "True",
@@ -878,7 +878,7 @@
   {
    "id": 63,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "The Métis speak a dialect called Inuktitut.",
    "options": [
     "True",
@@ -902,7 +902,7 @@
   {
    "id": 65,
    "topic": "who",
-   "page": 10,
+   "page": 11,
    "question": "Approximately how many Francophones live outside Quebec, in Ontario, New Brunswick and Manitoba?",
    "options": [
     "18 million",
@@ -1350,7 +1350,7 @@
   {
    "id": 97,
    "topic": "history",
-   "page": 14,
+   "page": 15,
    "question": "Who refused to surrender Quebec to the English in 1690, saying, \"My only reply will be from the mouths of my cannons\"?",
    "options": [
     "Montcalm",
@@ -1364,7 +1364,7 @@
   {
    "id": 98,
    "topic": "history",
-   "page": 14,
+   "page": 15,
    "question": "Who, as Governor of Quebec, defended the rights of the Canadiens and defeated an American invasion of Quebec in 1775?",
    "options": [
     "John Graves Simcoe",
@@ -1532,7 +1532,7 @@
   {
    "id": 110,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "In what year did the United States invade Canada, starting the War of 1812?",
    "options": [
     "1812",
@@ -1546,7 +1546,7 @@
   {
    "id": 111,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "Which Shawnee chief helped defend Canada in the War of 1812?",
    "options": [
     "Joseph Brant",
@@ -1560,7 +1560,7 @@
   {
    "id": 112,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "Who captured Detroit but was killed defending against an American attack at Queenston Heights?",
    "options": [
     "Major-General Sir Isaac Brock",
@@ -1574,7 +1574,7 @@
   {
    "id": 113,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "Who, with 460 mostly French Canadien soldiers, turned back 4,000 American invaders at Châteauguay?",
    "options": [
     "Louis Riel",
@@ -1588,7 +1588,7 @@
   {
    "id": 114,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "In 1814, Major-General Robert Ross led an expedition that burned which building?",
    "options": [
     "The Parliament Buildings in York",
@@ -1602,7 +1602,7 @@
   {
    "id": 115,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "In 1813, the Americans burned Government House and the Parliament Buildings in which city?",
    "options": [
     "Halifax",
@@ -1616,7 +1616,7 @@
   {
    "id": 116,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "Who walked 30 km in 1813 to warn of a planned American attack, contributing to victory at Beaver Dams?",
    "options": [
     "Mary Ann Shadd Cary",
@@ -1630,7 +1630,7 @@
   {
    "id": 117,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "What was an important outcome of the War of 1812?",
    "options": [
     "France regained Quebec",
@@ -1644,7 +1644,7 @@
   {
    "id": 118,
    "topic": "history",
-   "page": 16,
+   "page": 17,
    "question": "Who chose Bytown (Ottawa) as the endpoint of the Rideau Canal?",
    "options": [
     "The Duke of Wellington",
@@ -1868,7 +1868,7 @@
   {
    "id": 134,
    "topic": "history",
-   "page": 19,
+   "page": 18,
    "question": "Who suggested the term \"Dominion of Canada\" in 1864?",
    "options": [
     "Sir Leonard Tilley",
@@ -1882,7 +1882,7 @@
   {
    "id": 135,
    "topic": "history",
-   "page": 19,
+   "page": 18,
    "question": "The term \"Dominion of Canada\" was inspired by:",
    "options": [
     "A speech by Queen Victoria",
@@ -2288,7 +2288,7 @@
   {
    "id": 164,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "Who founded the women's suffrage movement in Canada?",
    "options": [
     "Dr. Emily Stowe",
@@ -2302,7 +2302,7 @@
   {
    "id": 165,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "What is the women's suffrage movement?",
    "options": [
     "The effort to end slavery",
@@ -2316,7 +2316,7 @@
   {
    "id": 166,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "Which was the first province to grant women the right to vote, in 1916?",
    "options": [
     "Manitoba",
@@ -2330,7 +2330,7 @@
   {
    "id": 167,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "In what year were most Canadian women aged 21 and over granted the right to vote in federal elections?",
    "options": [
     "1916",
@@ -2344,7 +2344,7 @@
   {
    "id": 168,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "Who became the first woman MP, in 1921?",
    "options": [
     "Mary Ann Shadd Cary",
@@ -2358,7 +2358,7 @@
   {
    "id": 169,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "In what year did Quebec grant women the vote?",
    "options": [
     "1940",
@@ -2372,7 +2372,7 @@
   {
    "id": 170,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "Under which prime minister did women first get the right to vote in federal elections, in 1917?",
    "options": [
     "Sir Robert Borden",
@@ -2386,7 +2386,7 @@
   {
    "id": 171,
    "topic": "history",
-   "page": 20,
+   "page": 21,
    "question": "What were the more than 3,000 nurses of the Royal Canadian Army Medical Corps nicknamed?",
    "options": [
     "Angels",
@@ -2680,7 +2680,7 @@
   {
    "id": 192,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "How many Canadians and Newfoundlanders served in the Second World War?",
    "options": [
     "About 600,000",
@@ -2694,7 +2694,7 @@
   {
    "id": 193,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "How many Canadians were killed in the Second World War?",
    "options": [
     "1 million",
@@ -2708,7 +2708,7 @@
   {
    "id": 194,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "In the Second World War, Canadians fought in the unsuccessful defence of which city in 1941?",
    "options": [
     "Paris",
@@ -2722,7 +2722,7 @@
   {
    "id": 195,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "In 1942, Canadians suffered losses in a failed raid on which Nazi-controlled French town?",
    "options": [
     "Vimy",
@@ -2736,7 +2736,7 @@
   {
    "id": 196,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "What was the Royal Canadian Navy's finest hour?",
    "options": [
     "D-Day",
@@ -2750,7 +2750,7 @@
   {
    "id": 197,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "At the end of the Second World War, Canada had:",
    "options": [
     "The largest air force in the world",
@@ -2764,7 +2764,7 @@
   {
    "id": 198,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "How many Allied air crew were trained in Canada under the British Commonwealth Air Training Plan?",
    "options": [
     "About 3,000",
@@ -2778,7 +2778,7 @@
   {
    "id": 199,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "What happened to Canadians of Japanese origin during the Second World War?",
    "options": [
     "They were moved to Nunavut by choice",
@@ -2792,7 +2792,7 @@
   {
    "id": 200,
    "topic": "history",
-   "page": 22,
+   "page": 23,
    "question": "In what year did the Government of Canada apologize for wartime wrongs against Japanese Canadians?",
    "options": [
     "2008",
@@ -2910,7 +2910,7 @@
   {
    "id": 209,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "In what year did Japanese Canadians, the last Asian group to be denied the vote, gain the right to vote?",
    "options": [
     "1982",
@@ -2924,7 +2924,7 @@
   {
    "id": 210,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "In what year were Aboriginal people granted the vote?",
    "options": [
     "1948",
@@ -2938,7 +2938,7 @@
   {
    "id": 211,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "About how many Hungarian refugees escaping Soviet tyranny did Canada welcome in 1956?",
    "options": [
     "About 50,000",
@@ -2952,7 +2952,7 @@
   {
    "id": 212,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "After the Communist victory in the Vietnam War in 1975, how many Vietnamese sought refuge in Canada?",
    "options": [
     "Over 50,000",
@@ -2966,7 +2966,7 @@
   {
    "id": 213,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "By the 1960s, what share of Canadians had origins that were neither British nor French?",
    "options": [
     "One-half",
@@ -2980,7 +2980,7 @@
   {
    "id": 214,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Which group of painters, founded in 1920, developed a style to capture Canada's rugged wilderness?",
    "options": [
     "The Bluebirds",
@@ -2994,7 +2994,7 @@
   {
    "id": 215,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Who painted the forests and Aboriginal artifacts of the West Coast?",
    "options": [
     "Kenojuak Ashevak",
@@ -3008,7 +3008,7 @@
   {
    "id": 216,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Les Automatistes of Quebec were pioneers of modern abstract art in the 1950s. Who was the most notable?",
    "options": [
     "Louis-Philippe Hébert",
@@ -3022,7 +3022,7 @@
   {
    "id": 217,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Who pioneered modern Inuit art with etchings, prints and soapstone sculptures?",
    "options": [
     "Pauline Johnson",
@@ -3036,7 +3036,7 @@
   {
    "id": 218,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Who was a celebrated Quebec sculptor of historical figures?",
    "options": [
     "Émile Nelligan",
@@ -3050,7 +3050,7 @@
   {
    "id": 219,
    "topic": "modern",
-   "page": 24,
+   "page": 25,
    "question": "Which filmmaker's works have been popular in Quebec and across Canada and won international awards?",
    "options": [
     "Healey Willan",
@@ -3400,7 +3400,7 @@
   {
    "id": 244,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who invented the snowmobile?",
    "options": [
     "Alexander Graham Bell",
@@ -3414,7 +3414,7 @@
   {
    "id": 245,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who invented the worldwide system of standard time zones?",
    "options": [
     "Sir William Logan",
@@ -3428,7 +3428,7 @@
   {
    "id": 246,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who discovered insulin, a hormone to treat diabetes?",
    "options": [
     "Matthew Evans and Henry Woodward",
@@ -3442,7 +3442,7 @@
   {
    "id": 247,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who invented the first cardiac pacemaker?",
    "options": [
     "Dr. Wilder Penfield",
@@ -3456,7 +3456,7 @@
   {
    "id": 248,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who hit on the idea of the telephone at his summer house in Canada?",
    "options": [
     "Thomas Edison",
@@ -3470,7 +3470,7 @@
   {
    "id": 249,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who sent the first wireless voice message in the world?",
    "options": [
     "Alexander Graham Bell",
@@ -3484,7 +3484,7 @@
   {
    "id": 250,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who invented the first electric light bulb and later sold the patent to Thomas Edison?",
    "options": [
     "Matthew Evans and Henry Woodward",
@@ -3498,7 +3498,7 @@
   {
    "id": 251,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Who invented the Canadarm, a robotic arm used in outer space?",
    "options": [
     "Research in Motion",
@@ -3512,7 +3512,7 @@
   {
    "id": 252,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Which company, founded by Mike Lazaridis and Jim Balsillie, is known for the BlackBerry?",
    "options": [
     "Bombardier",
@@ -3526,7 +3526,7 @@
   {
    "id": 253,
    "topic": "modern",
-   "page": 26,
+   "page": 27,
    "question": "Which pioneering brain surgeon at McGill University was known as \"the greatest living Canadian\"?",
    "options": [
     "Sir Frederick Banting",
@@ -3594,7 +3594,7 @@
   {
    "id": 258,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What are the three branches of government?",
    "options": [
     "Executive, Legislative and Judicial",
@@ -3832,7 +3832,7 @@
   {
    "id": 275,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What is the first step in how a bill becomes law?",
    "options": [
     "Royal assent",
@@ -3846,7 +3846,7 @@
   {
    "id": 276,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "At which stage do committee members study a bill clause by clause?",
    "options": [
     "Royal assent",
@@ -3860,7 +3860,7 @@
   {
    "id": 277,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "At which stage do members debate a bill's principle?",
    "options": [
     "Report stage",
@@ -3874,7 +3874,7 @@
   {
    "id": 278,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What is the last step before a bill becomes law?",
    "options": [
     "Committee stage",
@@ -3888,7 +3888,7 @@
   {
    "id": 279,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "In what order does a bill pass through the House of Commons?",
    "options": [
     "Committee stage, first reading, second reading, third reading, report stage",
@@ -3916,7 +3916,7 @@
   {
    "id": 281,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who is Canada's head of state?",
    "options": [
     "The Governor General",
@@ -3930,7 +3930,7 @@
   {
    "id": 282,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who is the head of government in Canada?",
    "options": [
     "The Governor General",
@@ -3944,7 +3944,7 @@
   {
    "id": 283,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What is the difference between the role of the Sovereign and the Prime Minister?",
    "options": [
     "The Sovereign is head of state; the Prime Minister is head of government",
@@ -3958,7 +3958,7 @@
   {
    "id": 284,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What does it mean that Canada is a constitutional monarchy?",
    "options": [
     "Canada has no constitution",
@@ -3972,7 +3972,7 @@
   {
    "id": 285,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who represents the Sovereign in Canada?",
    "options": [
     "The Speaker of the House",
@@ -3986,7 +3986,7 @@
   {
    "id": 286,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "How is the Governor General appointed?",
    "options": [
     "By the Senate, for life",
@@ -4000,7 +4000,7 @@
   {
    "id": 287,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who represents the Sovereign in each province?",
    "options": [
     "The mayor of the capital city",
@@ -4014,7 +4014,7 @@
   {
    "id": 288,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who appoints Lieutenant Governors?",
    "options": [
     "The Senate",
@@ -4028,7 +4028,7 @@
   {
    "id": 289,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Who represents the federal government in each of the three territories?",
    "options": [
     "The Commissioner",
@@ -4042,7 +4042,7 @@
   {
    "id": 290,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "In a province, whose role is similar to the Prime Minister's?",
    "options": [
     "The Commissioner",
@@ -4056,7 +4056,7 @@
   {
    "id": 291,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What is a member of a provincial legislature in Quebec called?",
    "options": [
     "Member of the National Assembly (MNA)",
@@ -4070,7 +4070,7 @@
   {
    "id": 292,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "What is a member of the provincial legislature in Ontario called?",
    "options": [
     "Member of the Provincial Parliament (MPP)",
@@ -4084,7 +4084,7 @@
   {
    "id": 293,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Members of provincial legislatures in most provinces are called:",
    "options": [
     "Members of Parliament (MPs)",
@@ -4098,7 +4098,7 @@
   {
    "id": 294,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "As Head of the Commonwealth, the Sovereign links Canada to how many other nations?",
    "options": [
     "100",
@@ -4112,7 +4112,7 @@
   {
    "id": 295,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "Which of these countries is also a constitutional monarchy?",
    "options": [
     "Mexico",
@@ -4154,7 +4154,7 @@
   {
    "id": 298,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "How many judges sit on the Supreme Court of Canada?",
    "options": [
     "Twelve",
@@ -4168,7 +4168,7 @@
   {
    "id": 299,
    "topic": "government",
-   "page": 28,
+   "page": 29,
    "question": "The Prime Minister is Canada's head of state.",
    "options": [
     "True",
@@ -4470,7 +4470,7 @@
   {
    "id": 321,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What is a secret ballot?",
    "options": [
     "Only party members can see the ballots",
@@ -4484,7 +4484,7 @@
   {
    "id": 322,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "In Canada, are you obliged to tell other people how you voted?",
    "options": [
     "Yes, if your employer asks",
@@ -4498,7 +4498,7 @@
   {
    "id": 323,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "After an election, which party normally forms the government?",
    "options": [
     "The party with the most votes in Ontario",
@@ -4512,7 +4512,7 @@
   {
    "id": 324,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "Who invites the leader of the party with the most seats to form the government?",
    "options": [
     "The Speaker of the House",
@@ -4526,7 +4526,7 @@
   {
    "id": 325,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What is a majority government?",
    "options": [
     "The Senate approves the government",
@@ -4540,7 +4540,7 @@
   {
    "id": 326,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What is a minority government?",
    "options": [
     "A government elected by fewer than 18% of voters",
@@ -4554,7 +4554,7 @@
   {
    "id": 327,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What usually happens if a majority of the House of Commons votes against a major government decision, such as the budget?",
    "options": [
     "The Senate takes over the government",
@@ -4568,7 +4568,7 @@
   {
    "id": 328,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "Who are the Cabinet?",
    "options": [
     "The Prime Minister and the Cabinet ministers",
@@ -4582,7 +4582,7 @@
   {
    "id": 329,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What does the Cabinet do?",
    "options": [
     "Runs municipal governments",
@@ -4596,7 +4596,7 @@
   {
    "id": 330,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What is the opposition party with the most members in the House of Commons called?",
    "options": [
     "The Cabinet",
@@ -4610,7 +4610,7 @@
   {
    "id": 331,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "What is the role of opposition parties?",
    "options": [
     "To peacefully oppose or try to improve government proposals",
@@ -4624,7 +4624,7 @@
   {
    "id": 332,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "According to the guide, which three major political parties are represented in the House of Commons?",
    "options": [
     "Conservative, Bloc Québécois and Progressive",
@@ -4638,7 +4638,7 @@
   {
    "id": 333,
    "topic": "elections",
-   "page": 32,
+   "page": 33,
    "question": "What are local laws passed by municipal councils called?",
    "options": [
     "Statutes",
@@ -4652,7 +4652,7 @@
   {
    "id": 334,
    "topic": "elections",
-   "page": 32,
+   "page": 33,
    "question": "Who usually heads a municipal government?",
    "options": [
     "A premier",
@@ -4666,7 +4666,7 @@
   {
    "id": 335,
    "topic": "elections",
-   "page": 32,
+   "page": 33,
    "question": "Which of these is usually a municipal responsibility?",
    "options": [
     "Snow removal",
@@ -4680,7 +4680,7 @@
   {
    "id": 336,
    "topic": "elections",
-   "page": 32,
+   "page": 33,
    "question": "Who has major responsibilities on First Nations reserves, such as housing and schools?",
    "options": [
     "The RCMP",
@@ -4694,7 +4694,7 @@
   {
    "id": 337,
    "topic": "elections",
-   "page": 32,
+   "page": 33,
    "question": "Are provincial and municipal elections held by secret ballot?",
    "options": [
     "Only provincial elections are secret",
@@ -4734,7 +4734,7 @@
   {
    "id": 340,
    "topic": "elections",
-   "page": 30,
+   "page": 31,
    "question": "Your employer has the right to know how you voted.",
    "options": [
     "True",
@@ -4786,7 +4786,7 @@
   {
    "id": 344,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "What is Canada's highest court?",
    "options": [
     "The Provincial Court",
@@ -4800,7 +4800,7 @@
   {
    "id": 345,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "What does the Federal Court of Canada deal with?",
    "options": [
     "Family disputes",
@@ -4856,7 +4856,7 @@
   {
    "id": 349,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "Which courts handle civil cases involving small sums of money?",
    "options": [
     "The Federal Court",
@@ -4870,7 +4870,7 @@
   {
    "id": 350,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "Which provinces have their own provincial police forces?",
    "options": [
     "All provinces",
@@ -4884,7 +4884,7 @@
   {
    "id": 351,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "Who serves as the provincial police in all provinces and territories except Ontario and Quebec?",
    "options": [
     "Municipal police",
@@ -4898,7 +4898,7 @@
   {
    "id": 352,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "In Canada, are you allowed to question the police about their service or conduct?",
    "options": [
     "Yes; almost all police forces have a process for bringing concerns",
@@ -4912,7 +4912,7 @@
   {
    "id": 353,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "If you cannot pay for a lawyer, what may be available?",
    "options": [
     "Nothing; you must represent yourself",
@@ -4940,7 +4940,7 @@
   {
    "id": 355,
    "topic": "justice",
-   "page": 36,
+   "page": 37,
    "question": "Which of these can you ask the police for help with?",
    "options": [
     "Applying for a passport",
@@ -5190,7 +5190,7 @@
   {
    "id": 373,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "What happened to the Centre Block of Parliament in 1916?",
    "options": [
     "It was bombed by enemies",
@@ -5204,7 +5204,7 @@
   {
    "id": 374,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which is the only part of the original Parliament building remaining?",
    "options": [
     "The Senate chamber",
@@ -5218,7 +5218,7 @@
   {
    "id": 375,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "The Peace Tower was completed in 1927 in memory of:",
    "options": [
     "The First World War",
@@ -5232,7 +5232,7 @@
   {
    "id": 376,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "What is contained in the Memorial Chamber of the Peace Tower?",
    "options": [
     "The Books of Remembrance",
@@ -5246,7 +5246,7 @@
   {
    "id": 377,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "In what style is the Quebec National Assembly built?",
    "options": [
     "Gothic Revival",
@@ -5260,7 +5260,7 @@
   {
    "id": 378,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "What is Canada's most popular spectator sport?",
    "options": [
     "Lacrosse",
@@ -5274,7 +5274,7 @@
   {
    "id": 379,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "What is Canada's official summer sport?",
    "options": [
     "Lacrosse",
@@ -5288,7 +5288,7 @@
   {
    "id": 380,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which sport has the most registered players in Canada?",
    "options": [
     "Lacrosse",
@@ -5302,7 +5302,7 @@
   {
    "id": 381,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which trophy, donated by Lord Stanley in 1892, is the NHL championship?",
    "options": [
     "The Stanley Cup",
@@ -5316,7 +5316,7 @@
   {
    "id": 382,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "What is the Clarkson Cup awarded for?",
    "options": [
     "Women's hockey",
@@ -5330,7 +5330,7 @@
   {
    "id": 383,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Who was the first Governor General of Asian origin?",
    "options": [
     "Vincent Massey",
@@ -5344,7 +5344,7 @@
   {
    "id": 384,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which sport was introduced to Canada by Scottish pioneers?",
    "options": [
     "Hockey",
@@ -5358,7 +5358,7 @@
   {
    "id": 385,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which is Canada's second most popular sport?",
    "options": [
     "Basketball",
@@ -5372,7 +5372,7 @@
   {
    "id": 386,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "The beaver was adopted centuries ago as the symbol of:",
    "options": [
     "The Canadian Army",
@@ -5386,7 +5386,7 @@
   {
    "id": 387,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "On which coin does the beaver appear?",
    "options": [
     "The one-dollar coin",
@@ -5400,7 +5400,7 @@
   {
    "id": 388,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "In what year did Parliament pass the Official Languages Act?",
    "options": [
     "1963",
@@ -5414,7 +5414,7 @@
   {
    "id": 389,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Which of these is an objective of the Official Languages Act?",
    "options": [
     "Make English the language of the courts",
@@ -5428,7 +5428,7 @@
   {
    "id": 390,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Who is exempt from the language requirement for citizenship?",
    "options": [
     "Adult applicants 55 years of age or over",
@@ -5442,7 +5442,7 @@
   {
    "id": 391,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "What is the highest honour available to Canadians?",
    "options": [
     "The Governor General's Award",
@@ -5456,7 +5456,7 @@
   {
    "id": 392,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "How many Canadians have been awarded the Victoria Cross since 1854?",
    "options": [
     "1,000",
@@ -5470,7 +5470,7 @@
   {
    "id": 393,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Who was the first Canadian to be awarded the Victoria Cross?",
    "options": [
     "Billy Bishop",
@@ -5484,7 +5484,7 @@
   {
    "id": 394,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Who was the first black man to be awarded the Victoria Cross?",
    "options": [
     "Able Seaman William Hall",
@@ -5498,7 +5498,7 @@
   {
    "id": 395,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Which flying ace earned the Victoria Cross in the First World War?",
    "options": [
     "Captain Billy Bishop",
@@ -5512,7 +5512,7 @@
   {
    "id": 396,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Who was the last Canadian to receive the Victoria Cross to date (according to the guide)?",
    "options": [
     "Corporal Filip Konowal",
@@ -5526,7 +5526,7 @@
   {
    "id": 397,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Who was the first member of the Canadian Corps not born in the British Empire to receive the V.C.?",
    "options": [
     "Captain Paul Triquet",
@@ -5540,7 +5540,7 @@
   {
    "id": 398,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "Which V.C. recipient led his men in the attack on Casa Berardi, Italy, in 1943?",
    "options": [
     "Filip Konowal",
@@ -5624,7 +5624,7 @@
   {
    "id": 404,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Canada Day?",
    "options": [
     "January 1",
@@ -5638,7 +5638,7 @@
   {
    "id": 405,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Victoria Day?",
    "options": [
     "The Monday preceding May 25",
@@ -5652,7 +5652,7 @@
   {
    "id": 406,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Thanksgiving Day?",
    "options": [
     "The second Monday of October",
@@ -5666,7 +5666,7 @@
   {
    "id": 407,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Labour Day?",
    "options": [
     "May 1",
@@ -5680,7 +5680,7 @@
   {
    "id": 408,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "What is celebrated on June 24 in Quebec?",
    "options": [
     "Victoria Day",
@@ -5694,7 +5694,7 @@
   {
    "id": 409,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Sir Wilfrid Laurier Day?",
    "options": [
     "July 1",
@@ -5708,7 +5708,7 @@
   {
    "id": 410,
    "topic": "symbols",
-   "page": 40,
+   "page": 41,
    "question": "When is Boxing Day?",
    "options": [
     "November 11",
@@ -5722,7 +5722,7 @@
   {
    "id": 411,
    "topic": "symbols",
-   "page": 39,
+   "page": 38,
    "question": "What do the Snowbirds represent?",
    "options": [
     "A women's hockey team",
@@ -5748,7 +5748,7 @@
   {
    "id": 413,
    "topic": "symbols",
-   "page": 38,
+   "page": 39,
    "question": "Hockey is Canada's official summer sport.",
    "options": [
     "True",
@@ -5884,7 +5884,7 @@
   {
    "id": 423,
    "topic": "economy",
-   "page": 42,
+   "page": 43,
    "question": "What share of Canadian exports go to the United States?",
    "options": [
     "About one-half",
@@ -5898,7 +5898,7 @@
   {
    "id": 424,
    "topic": "economy",
-   "page": 42,
+   "page": 43,
    "question": "What is the Canada-U.S. border traditionally known as?",
    "options": [
     "\"The 49th Parallel Fence\"",
@@ -5912,7 +5912,7 @@
   {
    "id": 425,
    "topic": "economy",
-   "page": 42,
+   "page": 43,
    "question": "What symbolizes the close ties between Canada and the United States at Blaine, Washington?",
    "options": [
     "The Peace Arch",
@@ -5940,7 +5940,7 @@
   {
    "id": 427,
    "topic": "economy",
-   "page": 42,
+   "page": 43,
    "question": "Canada and the United States have the biggest bilateral trading relationship in the world.",
    "options": [
     "True",
@@ -5966,7 +5966,7 @@
   {
    "id": 429,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "Which provinces are the Atlantic Provinces?",
    "options": [
     "Manitoba, Saskatchewan and Alberta",
@@ -5980,7 +5980,7 @@
   {
    "id": 430,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "Which provinces make up Central Canada?",
    "options": [
     "Manitoba and Saskatchewan",
@@ -6008,7 +6008,7 @@
   {
    "id": 432,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What are the three territories?",
    "options": [
     "Yukon, Alaska and Nunavut",
@@ -6120,7 +6120,7 @@
   {
    "id": 440,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Newfoundland and Labrador?",
    "options": [
     "Saint John",
@@ -6134,7 +6134,7 @@
   {
    "id": 441,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Prince Edward Island?",
    "options": [
     "Halifax",
@@ -6148,7 +6148,7 @@
   {
    "id": 442,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Nova Scotia?",
    "options": [
     "Sydney",
@@ -6162,7 +6162,7 @@
   {
    "id": 443,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of New Brunswick?",
    "options": [
     "Saint John",
@@ -6176,7 +6176,7 @@
   {
    "id": 444,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Quebec?",
    "options": [
     "Gatineau",
@@ -6190,7 +6190,7 @@
   {
    "id": 445,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Ontario?",
    "options": [
     "Ottawa",
@@ -6204,7 +6204,7 @@
   {
    "id": 446,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Manitoba?",
    "options": [
     "Winnipeg",
@@ -6218,7 +6218,7 @@
   {
    "id": 447,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Saskatchewan?",
    "options": [
     "Winnipeg",
@@ -6232,7 +6232,7 @@
   {
    "id": 448,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Alberta?",
    "options": [
     "Red Deer",
@@ -6246,7 +6246,7 @@
   {
    "id": 449,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Nunavut?",
    "options": [
     "Rankin Inlet",
@@ -6260,7 +6260,7 @@
   {
    "id": 450,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of the Northwest Territories?",
    "options": [
     "Iqaluit",
@@ -6274,7 +6274,7 @@
   {
    "id": 451,
    "topic": "regions",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of Yukon?",
    "options": [
     "Iqaluit",
@@ -6456,7 +6456,7 @@
   {
    "id": 464,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "Which province was founded by the United Empire Loyalists and is located in the Appalachian Range?",
    "options": [
     "Newfoundland and Labrador",
@@ -6470,7 +6470,7 @@
   {
    "id": 465,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "What is the principal Francophone Acadian centre in New Brunswick?",
    "options": [
     "Fredericton",
@@ -6484,7 +6484,7 @@
   {
    "id": 466,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "About what share of New Brunswick's population lives and works in French?",
    "options": [
     "About one-third",
@@ -6498,7 +6498,7 @@
   {
    "id": 467,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "Which river system in New Brunswick is the second largest on North America's Atlantic coastline?",
    "options": [
     "The Fraser River",
@@ -6512,7 +6512,7 @@
   {
    "id": 468,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "More than half the people in Canada live in which region?",
    "options": [
     "The West Coast",
@@ -6526,7 +6526,7 @@
   {
    "id": 469,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "What share of Canada's manufactured goods do Ontario and Quebec produce?",
    "options": [
     "More than three-quarters",
@@ -6540,7 +6540,7 @@
   {
    "id": 470,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "Which province is Canada's largest producer of hydro-electricity?",
    "options": [
     "Quebec",
@@ -6554,7 +6554,7 @@
   {
    "id": 471,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "Which province is Canada's main producer of pulp and paper?",
    "options": [
     "Ontario",
@@ -6568,7 +6568,7 @@
   {
    "id": 472,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "Which is Canada's second largest city and the second largest mainly French-speaking city in the world?",
    "options": [
     "Ottawa",
@@ -6582,7 +6582,7 @@
   {
    "id": 473,
    "topic": "regions",
-   "page": 46,
+   "page": 47,
    "question": "About how many people live in Quebec?",
    "options": [
     "About two million",
@@ -6834,7 +6834,7 @@
   {
    "id": 491,
    "topic": "regions",
-   "page": 48,
+   "page": 49,
    "question": "Alberta was named after:",
    "options": [
     "An Aboriginal chief",
@@ -6862,7 +6862,7 @@
   {
    "id": 493,
    "topic": "regions",
-   "page": 48,
+   "page": 49,
    "question": "In what year was Banff National Park established?",
    "options": [
     "1867",
@@ -6876,7 +6876,7 @@
   {
    "id": 494,
    "topic": "regions",
-   "page": 48,
+   "page": 49,
    "question": "The Badlands of Alberta are known for:",
    "options": [
     "Gold mines",
@@ -6890,7 +6890,7 @@
   {
    "id": 495,
    "topic": "regions",
-   "page": 48,
+   "page": 49,
    "question": "Which province is known for vast cattle ranches that make Canada a major beef producer?",
    "options": [
     "Quebec",
@@ -7030,7 +7030,7 @@
   {
    "id": 505,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "What does \"Nunavut\" mean in Inuktitut?",
    "options": [
     "Our land",
@@ -7044,7 +7044,7 @@
   {
    "id": 506,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "Nunavut was created in 1999 from which territory?",
    "options": [
     "The Yukon",
@@ -7058,7 +7058,7 @@
   {
    "id": 507,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "What was Iqaluit formerly called?",
    "options": [
     "Bytown",
@@ -7072,7 +7072,7 @@
   {
    "id": 508,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "How does the Nunavut Legislative Assembly choose its premier and ministers?",
    "options": [
     "They are appointed by the Prime Minister",
@@ -7100,7 +7100,7 @@
   {
    "id": 510,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "Who are the Canadian Rangers?",
    "options": [
     "Part of the Canadian Forces Reserves who play a key role in the North",
@@ -7114,7 +7114,7 @@
   {
    "id": 511,
    "topic": "regions",
-   "page": 50,
+   "page": 51,
    "question": "Which animal is a symbol of Canada's North?",
    "options": [
     "The moose",
@@ -7206,7 +7206,7 @@
   {
    "id": 518,
    "topic": "applying",
-   "page": 6,
+   "page": 7,
    "question": "What happens at a citizenship ceremony?",
    "options": [
     "You write the citizenship test",
@@ -7220,7 +7220,7 @@
   {
    "id": 519,
    "topic": "applying",
-   "page": 6,
+   "page": 7,
    "question": "If you pass the test and meet other requirements, what do you receive?",
    "options": [
     "A voter information card",
@@ -7262,7 +7262,7 @@
   {
    "id": 522,
    "topic": "applying",
-   "page": 2,
+   "page": 3,
    "question": "Immigrants between which ages must have adequate knowledge of English or French to become citizens?",
    "options": [
     "21 and 60",
@@ -7276,7 +7276,7 @@
   {
    "id": 523,
    "topic": "bc",
-   "page": 44,
+   "page": 45,
    "question": "What is the capital of British Columbia?",
    "options": [
     "Prince George",
@@ -7290,7 +7290,7 @@
   {
    "id": 524,
    "topic": "bc",
-   "page": 44,
+   "page": 45,
    "question": "In which of Canada's five regions is British Columbia?",
    "options": [
     "The Prairie Provinces",
@@ -7332,7 +7332,7 @@
   {
    "id": 527,
    "topic": "bc",
-   "page": 28,
+   "page": 29,
    "question": "What are members of the BC provincial legislature called?",
    "options": [
     "Members of the Provincial Parliament (MPPs)",
@@ -7346,7 +7346,7 @@
   {
    "id": 528,
    "topic": "bc",
-   "page": 28,
+   "page": 29,
    "question": "Who represents the Sovereign in British Columbia?",
    "options": [
     "The Commissioner",
@@ -7360,7 +7360,7 @@
   {
    "id": 529,
    "topic": "bc",
-   "page": 28,
+   "page": 29,
    "question": "Who is the head of government in British Columbia?",
    "options": [
     "The Premier",
@@ -7374,7 +7374,7 @@
   {
    "id": 530,
    "topic": "bc",
-   "page": 36,
+   "page": 37,
    "question": "Which police force serves as the provincial police in British Columbia?",
    "options": [
     "The Canadian Rangers",
@@ -7388,7 +7388,7 @@
   {
    "id": 531,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "What is Canada's largest and busiest port, located in BC?",
    "options": [
     "The Port of Victoria",
@@ -7402,7 +7402,7 @@
   {
    "id": 532,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "About what share of goods produced in BC are forestry products?",
    "options": [
     "About one-half",
@@ -7416,7 +7416,7 @@
   {
    "id": 533,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "BC's forestry industry is described as:",
    "options": [
     "Second to Quebec's",
@@ -7430,7 +7430,7 @@
   {
    "id": 534,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "Which BC region is known for fruit orchards and wine?",
    "options": [
     "Haida Gwaii",
@@ -7444,7 +7444,7 @@
   {
    "id": 535,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "About how many provincial parks does BC have?",
    "options": [
     "About 60",
@@ -7458,7 +7458,7 @@
   {
    "id": 536,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "After English, which are the most spoken languages in BC's cities?",
    "options": [
     "Japanese and Korean",
@@ -7472,7 +7472,7 @@
   {
    "id": 537,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "What is Victoria headquarters of?",
    "options": [
     "The navy's Pacific fleet",
@@ -7500,7 +7500,7 @@
   {
    "id": 539,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "Why does the BC coast have a temperate climate?",
    "options": [
     "Warm airstreams from the Pacific Ocean",
@@ -7556,7 +7556,7 @@
   {
    "id": 543,
    "topic": "bc",
-   "page": 40,
+   "page": 41,
    "question": "Which navy pilot from Trail, BC, was the last Canadian to receive the Victoria Cross to date?",
    "options": [
     "Captain Billy Bishop",
@@ -7570,7 +7570,7 @@
   {
    "id": 544,
    "topic": "bc",
-   "page": 22,
+   "page": 23,
    "question": "During the Second World War, what did Japan do in BC?",
    "options": [
     "Occupied Haida Gwaii",
@@ -7584,7 +7584,7 @@
   {
    "id": 545,
    "topic": "bc",
-   "page": 22,
+   "page": 23,
    "question": "What led to the forcible relocation of Japanese Canadians during the Second World War?",
    "options": [
     "Advice from the RCMP that they were dangerous",
@@ -7626,7 +7626,7 @@
   {
    "id": 548,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "British Columbia is Canada's westernmost province.",
    "options": [
     "True",
@@ -7638,7 +7638,7 @@
   {
    "id": 549,
    "topic": "bc",
-   "page": 48,
+   "page": 49,
    "question": "Vancouver is the capital of British Columbia.",
    "options": [
     "True",

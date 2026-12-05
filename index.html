@@ -1,0 +1,547 @@
+<title>Citizenship Test Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one centred study column; a test "sheet" with a sticky status bar (timer, progress, pass line). */
+:root {
+  --bg: #f6f6f4; --surface: #ffffff; --ink: #1b1d22; --muted: #5d626c; --line: #dcdde0;
+  --accent: #b4232a; --accent-ink: #ffffff; --accent-soft: #f7e3e3;
+  --good: #1f7a4c; --good-soft: #e1f2e8; --bad: #b4232a; --bad-soft: #f9e4e4;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14161a; --surface: #1d2026; --ink: #eceef2; --muted: #a2a7b1; --line: #2f333b;
+  --accent: #ef5a5f; --accent-ink: #1a0b0c; --accent-soft: #3a1d20;
+  --good: #5fcf94; --good-soft: #17301f; --bad: #ef6a6f; --bad-soft: #3a1d20; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14161a; --surface: #1d2026; --ink: #eceef2; --muted: #a2a7b1; --line: #2f333b;
+  --accent: #ef5a5f; --accent-ink: #1a0b0c; --accent-soft: #3a1d20;
+  --good: #5fcf94; --good-soft: #17301f; --bad: #ef6a6f; --bad-soft: #3a1d20; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-wrap: break-word; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 800; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 16px; }
+.section { display: grid; gap: 14px; margin-top: 36px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* Header */
+.mast { display: grid; gap: 10px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+.mast .flag { display: inline-grid; grid-template-columns: 1fr 2fr 1fr; width: 36px; height: 18px; }
+.mast .flag i:nth-child(odd) { background: var(--accent); }
+.mast .flag i:nth-child(2) { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* Mock test card */
+.mock { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 16px; }
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; }
+.specs div { padding: 12px 14px; display: grid; gap: 2px; }
+.specs div + div { border-left: 1px solid var(--line); }
+.specs b { font: 700 1.5rem/1.1 var(--display); }
+.toggle { display: flex; gap: 10px; align-items: center; font-size: .95rem; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Topic grid */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.topic { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.topic:hover { border-color: var(--ink); }
+.topic .meta { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; color: var(--muted); }
+.meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--good); }
+
+.history { display: grid; gap: 6px; }
+.history .h { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.pill { font: 600 .72rem/1 var(--mono); padding: 5px 8px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
+.pill.pass { background: var(--good-soft); color: var(--good); }
+.pill.fail { background: var(--bad-soft); color: var(--bad); }
+.note { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; font-size: .92rem; color: var(--muted); display: grid; gap: 6px; }
+.note ul { margin: 0; padding-left: 18px; }
+
+/* Quiz */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.timer { font: 500 1.1rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--bad); }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dot { width: 26px; height: 26px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); font: 500 .7rem/1 var(--mono); display: grid; place-items: center; padding: 0; }
+.dot.done { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dot.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dot.ok { background: var(--good); border-color: var(--good); color: var(--surface); }
+.dot.no { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.qcard { margin-top: 22px; display: grid; gap: 18px; }
+.qtext { font: 600 1.3rem/1.35 var(--display); text-wrap: pretty; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt .k { font: 500 .8rem/1.6 var(--mono); color: var(--muted); }
+.opt.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.explain { border-left: 3px solid var(--good); padding: 6px 0 6px 14px; display: grid; gap: 4px; }
+.explain.miss { border-color: var(--bad); }
+.explain b.ok { color: var(--good); }
+.explain b.no { color: var(--bad); }
+.opt.right .k, .opt.right span:last-child { color: var(--good); font-weight: 600; }
+.opt.wrong .k, .opt.wrong span:last-child { color: var(--bad); font-weight: 600; }
+.cite { font: 500 .75rem/1 var(--mono); color: var(--muted); letter-spacing: .03em; }
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Results */
+.score { display: grid; gap: 12px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.score .big { font: 800 3rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.scale { position: relative; height: 10px; background: var(--line); border-radius: 5px; }
+.scale i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--good); }
+.scale i.fail { background: var(--bad); }
+.scale .mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ink); left: 75%; }
+.scale-l { display: flex; justify-content: space-between; font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.review { display: grid; gap: 0; }
+.ritem { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.ritem .ans { font-size: .92rem; }
+.ritem .ans b.ok { color: var(--good); }
+.ritem .ans b.no { color: var(--bad); }
+.loading { padding: 40px 0; color: var(--muted); }
+.code { width: 100%; box-sizing: border-box; font: 400 .75rem/1.4 var(--mono); padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; word-break: break-all; }
+.sync { font: 500 .8rem/1.4 var(--mono); color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
+.sync[data-state="cloud"]::before { background: var(--good); }
+.sync[data-state="error"]::before, .sync[data-state="full"]::before, .sync[data-state="slow"]::before { background: var(--bad); }
+@media (max-width: 520px) {
+  .wrap { padding-block: 16px 48px; }
+  .mock, .score { padding: 16px; }
+  .specs div { padding: 10px; }
+  .specs b { font-size: 1.15rem; }
+  .specs span { font-size: .8rem; line-height: 1.3; }
+  .qtext { font-size: 1.15rem; }
+  .btn { min-height: 44px; }
+  .nav .btn { flex: 1; }
+  .history .h { gap: 8px; font-size: .85rem; }
+  .score .big { font-size: 2.4rem; }
+}
+@media (hover: none) { .kbd-hint { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .opt, .btn, .topic { transition: border-color .12s, background .12s; } }
+</style>
+
+<div class="wrap" id="app"><p class="loading">Loading 549 questions…</p></div>
+
+<script>
+const PLAN = { history: 4, government: 2, elections: 2, rights: 2, symbols: 2, regions: 2, who: 2, modern: 1, justice: 1, economy: 1, bc: 1 };
+const MOCK_MINUTES = 30, MOCK_SIZE = 20, PASS = 15;
+const KEY = "cit-prep-v1";
+let DATA = null, Q = {}, S = load(), view = { name: "home" }, tick = null;
+
+function load() {
+  const d = { stats: {}, history: [], bc: true };
+  try { return Object.assign(d, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return d; }
+}
+// Progress lives in one private document per person: data/users/<id>/progress.
+// localStorage is a fast local copy and the fallback when the account store is unavailable.
+const HAD_LOCAL = (() => { try { return !!localStorage.getItem(KEY); } catch { return false; } })();
+let DOC = null, syncState = "local", writing = Promise.resolve(), saveTimer = null, dirty = false;
+const SYNC_TEXT = {
+  local: "Progress is saved in this browser only.",
+  loading: "Loading your saved progress…",
+  slow: "Can't reach your saved progress yet. Showing what this browser has.",
+  cloud: "Progress is saved to your claude.ai account.",
+  error: "Couldn't save to your account just now. Your answers are kept in this browser and will save with your next answer.",
+  full: "Your account storage for this page is full, so new progress is saved in this browser only.",
+  offline: "You're offline. Answers are saved on this device and will sync when you reconnect.",
+};
+function setSync(s) { syncState = s; const el = document.getElementById("sync"); if (el) { el.textContent = SYNC_TEXT[s]; el.dataset.state = s; } }
+// Offline-first: every change lands in localStorage at once; the account copy catches up.
+// A write that hangs (no network) times out so later writes aren't blocked, and we retry
+// on reconnect. Every write is the full state, so the newest one always wins in the end.
+let ver = 0, ackVer = 0, retryTimer = null;
+function save() {
+  ver++;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+  if (DOC) { dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1500); }
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
+function scheduleRetry(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (dirty) flush(); }, ms); }
+function flush() {
+  clearTimeout(saveTimer);
+  if (!DOC || !dirty) return writing;
+  dirty = false;
+  const body = JSON.parse(JSON.stringify(S)), v = ver;
+  writing = writing.then(() => {
+    const p = DOC.set(body);
+    // A write that lands late, after a newer one, would put old data back: rewrite the latest.
+    p.then(() => { if (v < ackVer) { dirty = true; scheduleRetry(1000); } else ackVer = v; }, () => {});
+    return withTimeout(p, 15000);
+  }).then(() => { if (!dirty) setSync("cloud"); }, e => {
+    dirty = true;
+    setSync(e && e.code === "quota_exceeded" ? "full" : navigator.onLine === false ? "offline" : "error");
+    scheduleRetry(30000);
+  });
+  return writing;
+}
+window.addEventListener("online", () => { if (DOC) { if (dirty) flush(); } else connect(); });
+window.addEventListener("offline", () => setSync("offline"));
+// Combine this device's progress with the account copy: per question, the most recent answer wins.
+function mergeState(cloud, local) {
+  let changed = false; const stats = Object.assign({}, cloud.stats);
+  for (const [id, s] of Object.entries(local.stats || {})) {
+    const c = stats[id];
+    if (!c || (s.t || 0) > (c.t || 0)) { stats[id] = s; changed = true; }
+  }
+  const have = new Set(cloud.history.map(h => h.at));
+  const extra = (local.history || []).filter(h => !have.has(h.at));
+  if (extra.length) changed = true;
+  const history = cloud.history.concat(extra).sort((a, b) => b.at - a.at).slice(0, 30);
+  return { merged: Object.assign({}, cloud, { stats, history }), changed };
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+let connecting = false;
+async function connect() {
+  if (connecting || DOC) return;
+  connecting = true;
+  try { await connectOnce(); } finally { connecting = false; }
+}
+async function connectOnce() {
+  if (!window.claude || typeof window.claude.use !== "function") return setSync("local");
+  const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+  const id = user ? await user.id() : null;
+  if (!db || !id) return setSync("local");
+  const ref = db.doc("data/users/" + id + "/progress");
+  setSync("loading");
+  const slow = setTimeout(() => setSync("slow"), 10000);
+  try {
+    const snap = await ref.get();
+    clearTimeout(slow);
+    DOC = ref;
+    if (snap.exists) {
+      const cloud = Object.assign({ stats: {}, history: [], bc: true }, JSON.parse(JSON.stringify(snap.data())));
+      const { merged, changed } = mergeState(cloud, S);
+      S = merged;
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+      if (changed) { dirty = true; flush(); } else setSync("cloud");
+      if (view.name !== "quiz") render();
+    } else if (HAD_LOCAL || Object.keys(S.stats).length) { dirty = true; flush(); }
+    else setSync("cloud");
+  } catch (e) { clearTimeout(slow); setSync(navigator.onLine === false ? "offline" : "local"); }
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = t => DATA.questions.filter(q => q.topic === t || (t === "rights" && q.topic === "applying"));
+const missed = () => DATA.questions.filter(q => S.stats[q.id] && S.stats[q.id].last === 0 && (S.bc || q.topic !== "bc"));
+
+// Cram-tuned spaced repetition (Leitner boxes). A miss drops a card to box 0 (back in 1 minute);
+// each correct answer moves it up one box: 10 min, 1 h, 6 h, 1 day, 3 days.
+const STEPS_MIN = [1, 10, 60, 360, 1440, 4320];
+const boxOf = s => s.box != null ? s.box : (s.last ? 1 : 0);
+function record(q, ok) {
+  const s = S.stats[q.id] || { r: 0, w: 0, last: null, box: 1 };
+  s.box = boxOf(s);
+  if (ok) { s.r++; s.box = Math.min(STEPS_MIN.length - 1, s.box + 1); } else { s.w++; s.box = 0; }
+  s.last = ok ? 1 : 0; s.t = Date.now(); s.due = s.t + STEPS_MIN[s.box] * 60000;
+  S.stats[q.id] = s; save();
+}
+function weight(q, now) {
+  const s = S.stats[q.id];
+  if (!s) return 1.5;
+  const b = boxOf(s);
+  if ((s.due || 0) <= now) return b === 0 ? 8 : b === 1 ? 5 : 3;
+  return b === 0 ? 2 : 0.25;
+}
+function weightedPick(list, n) {
+  const now = Date.now();
+  return list.map(q => ({ q, k: Math.pow(Math.random(), 1 / weight(q, now)) })).sort((a, b) => b.k - a.k).slice(0, n).map(x => x.q);
+}
+function cramCounts() {
+  const now = Date.now(); let failed = 0, due = 0, fresh = 0, next = Infinity;
+  for (const q of DATA.questions) {
+    if (!S.bc && q.topic === "bc") continue;
+    const s = S.stats[q.id];
+    if (!s) { fresh++; continue; }
+    if (boxOf(s) === 0) failed++;
+    if ((s.due || 0) <= now) due++; else next = Math.min(next, s.due);
+  }
+  return { failed, due, fresh, next };
+}
+function cramQueue(n) {
+  const now = Date.now(), all = DATA.questions.filter(q => S.bc || q.topic !== "bc");
+  const seen = all.filter(q => S.stats[q.id]), st = q => S.stats[q.id];
+  const due = seen.filter(q => (st(q).due || 0) <= now).sort((a, b) => boxOf(st(a)) - boxOf(st(b)) || (st(a).due || 0) - (st(b).due || 0));
+  const fresh = shuffle(all.filter(q => !S.stats[q.id]));
+  const later = seen.filter(q => (st(q).due || 0) > now).sort((a, b) => st(a).due - st(b).due);
+  const head = due.slice(0, n);
+  return shuffle(head).concat(fresh, later).slice(0, n);
+}
+function exportCode() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  const ta = document.getElementById("code"), msg = document.getElementById("xfer");
+  ta.value = code;
+  const fallback = () => { ta.focus(); ta.select(); msg.textContent = "The code is selected above. Copy it, then paste it on your other device."; };
+  try { navigator.clipboard.writeText(code).then(() => { msg.textContent = "Copied. Paste it into the other version of this page."; }, fallback); } catch { fallback(); }
+}
+function importCode() {
+  const ta = document.getElementById("code");
+  let incoming = null;
+  try { incoming = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim())))); } catch {}
+  if (!incoming || typeof incoming.stats !== "object" || !Array.isArray(incoming.history || [])) {
+    document.getElementById("xfer").textContent = "That code isn't valid. Copy it again on the other device and paste the whole thing.";
+    return;
+  }
+  S = mergeState(S, { stats: incoming.stats || {}, history: incoming.history || [] }).merged;
+  save(); flush(); render();
+  document.getElementById("xfer").textContent = `Imported. You now have progress on ${Object.keys(S.stats).length} question${Object.keys(S.stats).length === 1 ? "" : "s"}.`;
+}
+function fmtIn(ms) {
+  const m = Math.max(1, Math.round(ms / 60000));
+  return m < 60 ? `${m} min` : m < 1440 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} d`;
+}
+
+function buildMock() {
+  const plan = Object.assign({}, PLAN);
+  if (!S.bc) { delete plan.bc; plan.regions++; }
+  let items = [];
+  for (const [t, n] of Object.entries(plan)) items.push(...weightedPick(pool(t), n));
+  return shuffle(items).slice(0, MOCK_SIZE);
+}
+
+function start(mode, opts = {}) {
+  let items;
+  if (mode === "mock") items = buildMock();
+  else if (mode === "cram") items = cramQueue(20);
+  else items = shuffle(weightedPick(opts.topic === "all" ? DATA.questions.filter(q => S.bc || q.topic !== "bc") : DATA.questions.filter(q => q.topic === opts.topic), opts.n || 15));
+  if (!items.length) return;
+  view = { name: "quiz", mode, title: opts.title, items, idx: 0, answers: items.map(() => null), revealed: items.map(() => false) };
+  if (mode === "mock") { view.deadline = Date.now() + MOCK_MINUTES * 60000; startTimer(); }
+  render();
+}
+
+function startTimer() {
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if (view.name !== "quiz" || view.mode !== "mock") return clearInterval(tick);
+    const el = document.getElementById("timer");
+    const left = Math.max(0, view.deadline - Date.now());
+    if (el) { const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; el.textContent = `${m}:${String(s).padStart(2, "0")}`; el.classList.toggle("low", left < 300000); }
+    if (left === 0) finish(true);
+  }, 250);
+}
+
+function choose(i) {
+  const v = view;
+  if (v.revealed[v.idx]) return;
+  v.answers[v.idx] = i; v.revealed[v.idx] = true;
+  if (v.mode !== "mock") {
+    const q = v.items[v.idx]; record(q, i === q.answer);
+    if (i !== q.answer) { const at = Math.min(v.items.length, v.idx + 4); v.items.splice(at, 0, q); v.answers.splice(at, 0, null); v.revealed.splice(at, 0, false); }
+  }
+  render();
+}
+function go(d) { view.idx = Math.min(view.items.length - 1, Math.max(0, view.idx + d)); render(); window.scrollTo({ top: 0 }); }
+
+function finish(timeUp) {
+  clearInterval(tick);
+  const v = view, score = v.items.reduce((n, q, i) => n + (v.answers[i] === q.answer), 0);
+  if (v.mode === "mock") {
+    v.items.forEach((q, i) => record(q, v.answers[i] === q.answer));
+    S.history.unshift({ at: Date.now(), score, total: v.items.length, secs: Math.round((MOCK_MINUTES * 60000 - Math.max(0, v.deadline - Date.now())) / 1000) });
+    S.history = S.history.slice(0, 30); save(); flush();
+  }
+  view = { name: "results", mode: v.mode, title: v.title, items: v.items, answers: v.answers, score, timeUp };
+  render(); window.scrollTo({ top: 0 });
+}
+
+function topicAcc(t) {
+  let r = 0, w = 0, seen = 0; const qs = DATA.questions.filter(q => q.topic === t);
+  for (const q of qs) { const s = S.stats[q.id]; if (s) { seen++; s.last ? r++ : w++; } }
+  return { total: qs.length, seen, acc: seen ? r / seen : null };
+}
+
+function home() {
+  const c = cramCounts(), now = Date.now();
+  const topics = Object.entries(DATA.topics).filter(([t]) => S.bc || t !== "bc");
+  const hist = S.history.slice(0, 8);
+  return `
+  <header class="mast">
+    <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Canadian Citizenship Test Prep</h1>
+    <p class="muted">${DATA.questions.length} questions written from <i>Discover Canada</i>, the official study guide. Every answer cites the guide page it comes from.</p>
+    <p class="sync" id="sync" data-state="${syncState}">${SYNC_TEXT[syncState]}</p>
+  </header>
+
+  <section class="section">
+    <div class="mock">
+      <div class="stack" style="gap:6px"><span class="eyebrow">Mock test</span><h2>Take a full practice test</h2>
+      <p class="muted">Questions are drawn from every chapter in roughly the mix of the real test. After each question you see the correct answer and a short explanation.</p></div>
+      <div class="specs">
+        <div><b class="mono">${MOCK_SIZE}</b><span class="muted">questions</span></div>
+        <div><b class="mono">${MOCK_MINUTES}:00</b><span class="muted">minutes</span></div>
+        <div><b class="mono">${PASS}/${MOCK_SIZE}</b><span class="muted">to pass (75%)</span></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="bc" ${S.bc ? "checked" : ""}> Include British Columbia questions</label>
+      <div class="row"><button class="btn primary" data-act="mock">Start mock test</button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="mock">
+      <div class="stack" style="gap:6px"><span class="eyebrow">Spaced repetition</span><h2>Cram session</h2>
+      <p class="muted">This session shows 20 cards, starting with the ones you've missed and the ones due for review, then new questions. A missed card comes back a few cards later and again in a minute. Each correct answer pushes it further out: 10 minutes, 1 hour, 6 hours, 1 day, then 3 days. Mock tests and topic practice also favour your weak questions.</p></div>
+      <div class="specs">
+        <div><b class="mono" style="color:var(--bad)">${c.failed}</b><span class="muted">missed last time</span></div>
+        <div><b class="mono">${c.due}</b><span class="muted">due now</span></div>
+        <div><b class="mono">${c.fresh}</b><span class="muted">not seen yet</span></div>
+      </div>
+      ${!c.due && c.next < Infinity ? `<p class="muted" style="font-size:.9rem">Nothing is due. Your next review is in ${fmtIn(c.next - now)}, so this session will use new questions.</p>` : ""}
+      <div class="row"><button class="btn primary" data-act="cram">Start cram session</button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="row" style="justify-content:space-between"><h2>Practise by topic</h2>
+      <label class="toggle muted" for="n">Questions per round
+        <select id="n" class="btn" style="padding:6px 8px">${[10, 15, 25, 50].map(n => `<option ${n === (S.n || 15) ? "selected" : ""}>${n}</option>`).join("")}<option value="999" ${S.n === 999 ? "selected" : ""}>All</option></select></label></div>
+    <p class="muted">You see the answer and the guide page right after each question.</p>
+    <div class="topics">
+      <button class="topic" data-topic="all"><h3>Everything, shuffled</h3><div class="meta"><span>${DATA.questions.filter(q => S.bc || q.topic !== "bc").length} questions</span></div></button>
+      ${topics.map(([t, name]) => { const a = topicAcc(t); return `
+      <button class="topic" data-topic="${t}"><h3>${esc(name)}</h3>
+        <div class="meter"><i style="width:${a.acc == null ? 0 : Math.round(a.acc * 100)}%"></i></div>
+        <div class="meta"><span>${a.total} questions</span><span class="mono">${a.seen ? `${a.seen} seen · ${Math.round(a.acc * 100)}%` : "not started"}</span></div></button>`; }).join("")}
+    </div>
+  </section>
+
+  ${hist.length ? `<section class="section"><h2>Your mock tests</h2><div class="history">
+    ${hist.map(h => `<div class="h"><span class="muted">${new Date(h.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
+    <span class="mono">${h.score}/${h.total}</span><span class="pill ${h.score >= PASS ? "pass" : "fail"}">${h.score >= PASS ? "Pass" : "Fail"}</span></div>`).join("")}
+  </div></section>` : ""}
+
+  <section class="section"><h2>Move progress between devices</h2>
+    <p class="muted">Copy a progress code here, then paste it into the other version of this page: the claude.ai page or the phone app. For each question, the most recent answer wins, so newer progress is never overwritten.</p>
+    <div class="row"><button class="btn" data-act="export">Copy my progress code</button></div>
+    <label for="code" class="eyebrow">Progress code</label>
+    <textarea id="code" class="code" rows="3" placeholder="Paste a progress code from your other device here"></textarea>
+    <div class="row"><button class="btn" data-act="import">Import progress code</button><span id="xfer" class="muted" role="status"></span></div>
+  </section>
+
+  <section class="section"><h2>Before you study</h2>
+    <div class="note">
+      <p>The test is based on the 2021 edition of the guide, so answers here match the guide even where facts have since changed:</p>
+      <ul>
+        <li>The guide says Queen Elizabeth II. The Sovereign is now King Charles III.</li>
+        <li>The guide says 308 electoral districts. There are now 343.</li>
+        <li>The guide says the G8 and NAFTA. These are now the G7 and CUSMA.</li>
+        <li>The guide says Canada has about 34 million people and BC about 4 million. Today it's over 41 million and 5.5 million.</li>
+      </ul>
+      <p>The guide also asks you to know the names of your current officials: the Prime Minister, Governor General, BC Premier, BC Lieutenant Governor, your MP and your MLA. These names change, so look them up on canada.ca and gov.bc.ca rather than trusting a question bank.</p>
+      <p>Sources disagree on the time limit, giving 30 or 45 minutes. This mock test uses the stricter 30.</p>
+    </div>
+  </section>`;
+}
+
+function quiz() {
+  const v = view, q = v.items[v.idx], sel = v.answers[v.idx], rev = v.revealed[v.idx];
+  const last = v.idx === v.items.length - 1, answered = v.answers.filter(a => a != null).length;
+  const dotCls = i => {
+    if (v.revealed[i]) return v.answers[i] === v.items[i].answer ? "ok" : "no";
+    return v.answers[i] != null ? "done" : "";
+  };
+  const label = v.mode === "mock" ? "Mock test" : v.mode === "cram" ? "Cram session" : esc(v.title || "Practice");
+  return `
+  <div class="bar">
+    <div class="top"><span class="eyebrow">${label} · ${v.idx + 1} of ${v.items.length}</span>
+      ${v.mode === "mock" ? `<span class="timer" id="timer" aria-label="Time left">${MOCK_MINUTES}:00</span>` : ""}
+      <button class="btn" data-act="quit" style="padding:6px 12px">${v.mode === "mock" ? "Quit" : "End"}</button></div>
+    ${v.items.length <= 60 ? `<div class="dots">${v.items.map((_, i) => `<button class="dot ${dotCls(i)} ${i === v.idx ? "cur" : ""}" data-jump="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join("")}</div>` : ""}
+  </div>
+  <div class="qcard">
+    <span class="eyebrow">${esc(DATA.topics[q.topic])}</span>
+    <p class="qtext">${esc(q.question)}</p>
+    <div class="opts">${q.options.map((o, i) => {
+      let c = sel === i ? "sel" : "";
+      if (rev) c = i === q.answer ? "right" : sel === i ? "wrong" : "";
+      return `<button class="opt ${c}" data-opt="${i}" ${rev ? "disabled" : ""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`;
+    }).join("")}</div>
+    ${rev ? `<div class="explain ${sel === q.answer ? "" : "miss"}"><b class="${sel === q.answer ? "ok" : "no"}">${sel === q.answer ? "Correct!" : `Incorrect. The correct answer is ${"ABCD"[q.answer]}: ${esc(q.options[q.answer])}`}</b><p>${esc(q.explanation)}</p><span class="cite">Discover Canada, p. ${q.page}</span>${sel !== q.answer && v.mode !== "mock" ? `<span class="cite">You'll see this question again in a few cards.</span>` : ""}</div>` : ""}
+    <div class="nav">
+      <button class="btn" data-act="prev" ${v.idx === 0 ? "disabled" : ""}>Previous</button>
+      ${last ? `<button class="btn primary" data-act="finish">${v.mode === "mock" ? `Submit test (${answered}/${v.items.length} answered)` : "See results"}</button>`
+             : `<button class="btn ${rev ? "primary" : ""}" data-act="next">Next</button>`}
+    </div>
+    <p class="muted kbd-hint" style="font-size:.82rem">Keyboard: press 1–4 or A–D to answer, and the arrow keys to move.</p>
+  </div>`;
+}
+
+function results() {
+  const v = view, n = v.items.length, pct = v.score / n, pass = v.mode === "mock" ? v.score >= PASS : pct >= 0.75;
+  return `
+  <div class="stack" style="gap:22px">
+    <div class="score">
+      <span class="eyebrow">${v.mode === "mock" ? "Mock test result" : "Round result"}${v.timeUp ? " · time ran out" : ""}</span>
+      <div class="row" style="justify-content:space-between"><span class="big">${v.score}<span class="muted" style="font-size:1.4rem">/${n}</span></span>
+        <span class="pill ${pass ? "pass" : "fail"}" style="font-size:.85rem">${pass ? "Pass" : "Not yet"}</span></div>
+      <div class="scale"><i class="${pass ? "" : "fail"}" style="width:${pct * 100}%"></i><span class="mark" title="Pass mark"></span></div>
+      <div class="scale-l"><span>0</span><span>pass mark 75%</span><span>${n}</span></div>
+      <div class="row"><button class="btn primary" data-act="${v.mode === "practice" ? "home" : v.mode}">${v.mode === "mock" ? "Take another mock test" : v.mode === "cram" ? "Start another cram session" : "Back to topics"}</button>
+        ${v.mode !== "practice" ? `<button class="btn" data-act="home">Home</button>` : ""}</div>
+    </div>
+    <h2>Review your answers</h2>
+    <div class="review">${v.items.map((q, i) => { const a = v.answers[i], ok = a === q.answer; return `
+      <div class="ritem"><span class="eyebrow">${i + 1} · ${esc(DATA.topics[q.topic])}</span>
+        <h3>${esc(q.question)}</h3>
+        <p class="ans">${ok ? `<b class="ok">Correct:</b> ${esc(q.options[q.answer])}` : `<b class="no">${a == null ? "Not answered" : "You said:"}</b> ${a == null ? "" : esc(q.options[a])}<br><b class="ok">Answer:</b> ${esc(q.options[q.answer])}`}</p>
+        ${ok ? "" : `<p class="muted" style="font-size:.92rem">${esc(q.explanation)}</p>`}
+        <span class="cite">Discover Canada, p. ${q.page}</span></div>`; }).join("")}</div>
+  </div>`;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = view.name === "home" ? home() : view.name === "quiz" ? quiz() : results();
+  if (view.name === "quiz" && view.mode === "mock") { const t = document.getElementById("timer"); if (t) { const l = Math.max(0, view.deadline - Date.now()); t.textContent = `${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, "0")}`; } }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.opt != null) return choose(+b.dataset.opt);
+  if (b.dataset.jump != null) { view.idx = +b.dataset.jump; return render(); }
+  if (b.dataset.topic) { const t = b.dataset.topic; return start("practice", { topic: t, n: S.n || 15, title: t === "all" ? "Everything" : DATA.topics[t] }); }
+  const a = b.dataset.act;
+  if (a === "mock") start("mock");
+  else if (a === "cram" || a === "missed") start("cram");
+  else if (a === "export") exportCode();
+  else if (a === "import") importCode();
+  else if (a === "prev") go(-1);
+  else if (a === "next") go(1);
+  else if (a === "finish") finish(false);
+  else if (a === "quit" || a === "home") { clearInterval(tick); view = { name: "home" }; render(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "bc") { S.bc = e.target.checked; save(); render(); }
+  if (e.target.id === "n") { S.n = +e.target.value; save(); }
+});
+document.addEventListener("keydown", e => {
+  if (view.name !== "quiz" || e.target.tagName === "SELECT") return;
+  const k = e.key.toLowerCase(), q = view.items[view.idx];
+  const i = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
+  if (i >= 0 && i < q.options.length) choose(i);
+  else if (e.key === "ArrowRight" && view.idx < view.items.length - 1) go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+});
+
+fetch("questions.json").then(r => r.json()).then(d => { DATA = d; render(); connect(); })
+  .catch(() => { document.getElementById("app").innerHTML = '<p class="loading">The question bank could not load. Reload the page to try again.</p>'; });
+</script>
